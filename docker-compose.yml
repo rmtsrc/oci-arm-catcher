@@ -1,0 +1,17 @@
+services:
+  oci-arm-catcher:
+    build: .
+    image: oci-arm-catcher:local
+    container_name: oci-arm-catcher
+    working_dir: /config
+    # Run as the host user so mounted ~/.oci and ~/.ssh files (often mode 0600)
+    # stay readable. Override the variables if your uid/gid is not 0.
+    user: "${OCI_CATCHER_UID:-0}:${OCI_CATCHER_GID:-0}"
+    environment:
+      - RETRY_INTERVAL=65
+    volumes:
+      # Read-only, so the container can read .env but cannot change the project.
+      - .:/config:ro
+      - ${HOME}/.oci:/home/catcher/.oci:ro
+      - ./.ssh:/home/catcher/.ssh:ro
+    command: ["run"]

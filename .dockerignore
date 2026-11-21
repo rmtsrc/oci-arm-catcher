@@ -1,0 +1,22 @@
+# Never send local credentials or config to the Docker daemon.
+.env
+*.env
+!.env.example
+.oci/
+.ssh/
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+oci_api_key*
+
+# Build output and things the image does not need.
+.git/
+.github/
+target/
+assets/
+legacy/
+*.log
+.DS_Store
+.idea/
+.vscode/
